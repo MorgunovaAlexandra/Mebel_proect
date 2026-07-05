@@ -1,0 +1,16 @@
+name: Daily Report
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send daily report
+        run: |
+          curl -X GET \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET_KEY }}" \
+            https://mebelproecte.onrender.com/api/cron/report
